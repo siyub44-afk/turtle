@@ -1,0 +1,55 @@
+import turtle
+
+screen = turtle.Screen()
+
+#거북이
+qkffhfksxm = turtle.Turtle()
+qkffhfksxm.shape('turtle')
+#거북이가 움직이는 과정
+
+#키랑 합칠 변수수수수퍼노바
+'''
+def dnl():
+    qkffhfksxm.setheading(90)
+    qkffhfksxm.forward(3.141592)
+
+def dkfo():
+    qkffhfksxm.setheading(270)
+    qkffhfksxm.forward(3.141592)
+
+def dhfms():
+    qkffhfksxm.setheading(0)
+    qkffhfksxm.forward(3.141592)
+    '''
+
+spppp = 9
+
+def dnl():
+    qkffhfksxm.sety(qkffhfksxm.position()[1]+spppp)
+def dkfo():
+    qkffhfksxm.sety(qkffhfksxm.position()[1]-spppp)
+def dhfms():
+    qkffhfksxm.setx(qkffhfksxm.position()[1]+spppp)
+def dhls():
+    qkffhfksxm.setx(qkffhfksxm.position()[1]-spppp)
+
+
+#화면
+
+
+h = screen.window_height()
+w = screen.window_width()
+
+screen.onkeypress(dnl,'w')
+screen.onkeypress(dkfo,'s')
+screen.onkeypress(dhls,'a')
+screen.onkeypress(dhfms,'d')
+screen.listen()
+
+
+#먹이
+qosekf = turtle.Turtle()
+qosekf.shape('circle')
+
+
+
