@@ -3,22 +3,22 @@ import random
 from PIL import Image
 
 #게코지원봇 이미지
-rpzh = Image.open("gekkobot.png")
-rpzh.save("gekkobot.gif")
+rpzh = Image.open("pic/gekkobot.png")
+rpzh.save("pic/gekkobot.gif")
 
 #밥게코의
-tmvkdlzm = Image.open("gekkofood.png")
-tmvkdlzm.save("gekkofood.gif")
+tmvkdlzm = Image.open("pic/gekkofood.png")
+tmvkdlzm.save("pic/gekkofood.gif")
 
 #배경
-sunset = Image.open("sonset.png")
+sunset = Image.open("pic/sonset.png")
 sunset = sunset.resize((800,800))
-sunset.save("sonset.gif")
+sunset.save("pic/sonset.gif")
 
 #화면
 screen = turtle.Screen()
 
-screen.bgpic("sonset.gif")
+screen.bgpic("pic/sonset.gif")
 
 h = screen.window_height()
 w = screen.window_width()
@@ -56,9 +56,9 @@ hit = 50
 qkffhfksxm = turtle.Turtle()
 #게코 이미지 넣기
 rpzh2 = rpzh.resize((gekko_h,gekko_w))
-rpzh2.save("gekkobot_bigger.gif")
-screen.addshape("gekkobot_bigger.gif")
-qkffhfksxm.shape("gekkobot_bigger.gif")
+rpzh2.save("pic/gekkobot_bigger.gif")
+screen.addshape("pic/gekkobot_bigger.gif")
+qkffhfksxm.shape("pic/gekkobot_bigger.gif")
 
 qkffhfksxm.penup()
 qkffhfksxm.shapesize(tn)
@@ -81,9 +81,9 @@ def dhls():
 qosekf = turtle.Turtle()
 qosekf.penup()
 tmvkdlzm = tmvkdlzm.resize((sp_h,sp_w))
-tmvkdlzm.save("gekkofood.gif")
-screen.addshape("gekkofood.gif")
-qosekf.shape('gekkofood.gif')
+tmvkdlzm.save("pic/gekkofood.gif")
+screen.addshape("pic/gekkofood.gif")
+qosekf.shape('pic/gekkofood.gif')
 
 #밥 위치 초기화 하는 함수
 def qosekf_where():
@@ -116,9 +116,9 @@ def dkanrjsk():
         global rpzh
 
         rpzh2 = rpzh.resize((gekko_h + cnfkr,gekko_w + cnfkr))
-        rpzh2.save("gekkobot_bigger.gif")
-        screen.addshape("gekkobot_bigger.gif")
-        qkffhfksxm.shape("gekkobot_bigger.gif")
+        rpzh2.save("pic/gekkobot_bigger.gif")
+        screen.addshape("pic/gekkobot_bigger.gif")
+        qkffhfksxm.shape("pic/gekkobot_bigger.gif")
 
         tn += 1
         hit += 10
