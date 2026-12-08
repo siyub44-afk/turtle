@@ -1,36 +1,38 @@
 import turtle
 import random
+from PIL import Image
+
+rpzh = Image.open("C\Users\ASUS\Downloads\gekko\gekkobot.png")
+rpzh.save("gekkobot.gif")
 
 
-#
+#화면
+screen = turtle.Screen()
 
-#키랑 합칠 변수수수수퍼노바
-'''
-def dnl():
-    qkffhfksxm.setheading(90)
-    qkffhfksxm.forward(3.141592)
+h = screen.window_height()
+w = screen.window_width()
 
-def dkfo():
-    qkffhfksxm.setheading(270)
-    qkffhfksxm.forward(3.141592)
+screen.addshape("gekkobot.gif")
 
-def dhfms():
-    qkffhfksxm.setheading(0)
-    qkffhfksxm.forward(3.141592)
-    '''
+
+screen.onkeypress(dnl,'w')
+screen.onkeypress(dkfo,'s')
+screen.onkeypress(dhls,'a')
+screen.onkeypress(dhfms,'d')
+screen.listen()
 
 #거북이속도
-spppp = 9.9
+spppp = 10
 #먹이 속도
-cnfkr =19.9
+cnfkr =20
 #크기추가
-tn = 1
+tn = 3
 #히트박스
-hit = 20
+hit = 50
 
 #거북이
 qkffhfksxm = turtle.Turtle()
-qkffhfksxm.shape('turtle')
+qkffhfksxm.shape("gekkobot.gif")
 qkffhfksxm.penup()
 qkffhfksxm.shapesize(tn)
 
@@ -44,17 +46,7 @@ def dhls():
     qkffhfksxm.setx(qkffhfksxm.position()[0]-spppp)
 
 
-#화면
-screen = turtle.Screen()
 
-h = screen.window_height()
-w = screen.window_width()
-
-screen.onkeypress(dnl,'w')
-screen.onkeypress(dkfo,'s')
-screen.onkeypress(dhls,'a')
-screen.onkeypress(dhfms,'d')
-screen.listen()
 
 
 #먹이
@@ -95,17 +87,21 @@ def dkanrjsk():
     #거북이가 밥먹었을때
     if qkffhfksxm.distance(qosekf) < hit:
         tn += 1
-        hit += 6.7
-        cnfkr += 1
+        hit += 10
+        cnfkr += 7
         qkffhfksxm.shapesize(tn)
         qosekf_where()
 
-    screen.ontimer(dkanrjsk, 222.2)
+    screen.ontimer(dkanrjsk, 1)
     
 
 
 
 
-screen.ontimer(dkanrjsk, 444.4)
+screen.ontimer(dkanrjsk, 444)
+
+
+
+turtle.done()
 
 
