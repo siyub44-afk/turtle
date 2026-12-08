@@ -2,24 +2,46 @@ import turtle
 import random
 from PIL import Image
 
-rpzh = Image.open("C\Users\ASUS\Downloads\gekko\gekkobot.png")
+#게코지원봇 이미지
+rpzh = Image.open("gekkobot.png")
 rpzh.save("gekkobot.gif")
 
+#밥게코의
+tmvkdlzm = Image.open("gekkofood.png")
+tmvkdlzm.save("gekkofood.gif")
+
+#배경
+sunset = Image.open("sonset.png")
+sunset = sunset.resize((800,800))
+sunset.save("sonset.gif")
 
 #화면
 screen = turtle.Screen()
 
+screen.bgpic("sonset.gif")
+
 h = screen.window_height()
 w = screen.window_width()
 
-screen.addshape("gekkobot.gif")
+#지원봇 크기 조절
+gekko_wh = 609
+gekko_ww = 468
+
+wnfdla = 0.09
+
+gekko_h = int(gekko_wh * wnfdla)
+gekko_w = int(gekko_ww * wnfdla)
+
+#스파이크 크기조절
+sp_wh = 350
+sp_ww = 383
+
+sp = 0.09
+
+sp_h = int(sp_wh * sp)
+sp_w = int(sp_ww * sp)
 
 
-screen.onkeypress(dnl,'w')
-screen.onkeypress(dkfo,'s')
-screen.onkeypress(dhls,'a')
-screen.onkeypress(dhfms,'d')
-screen.listen()
 
 #거북이속도
 spppp = 10
@@ -32,7 +54,12 @@ hit = 50
 
 #거북이
 qkffhfksxm = turtle.Turtle()
-qkffhfksxm.shape("gekkobot.gif")
+#게코 이미지 넣기
+rpzh2 = rpzh.resize((gekko_h,gekko_w))
+rpzh2.save("gekkobot_bigger.gif")
+screen.addshape("gekkobot_bigger.gif")
+qkffhfksxm.shape("gekkobot_bigger.gif")
+
 qkffhfksxm.penup()
 qkffhfksxm.shapesize(tn)
 
@@ -50,20 +77,19 @@ def dhls():
 
 
 #먹이
-
+#밥 이미지
 qosekf = turtle.Turtle()
-
-
-
-
 qosekf.penup()
-qosekf.shape('circle')
+tmvkdlzm = tmvkdlzm.resize((sp_h,sp_w))
+tmvkdlzm.save("gekkofood.gif")
+screen.addshape("gekkofood.gif")
+qosekf.shape('gekkofood.gif')
 
 #밥 위치 초기화 하는 함수
 def qosekf_where():
     qosekf.speed(0)
     qosekf.sety(h/2 +10)
-    qosekf.setx(random.randint(-(w/2), w/2))
+    qosekf.setx(random.randint(int(-(w/2)), int(w/2)))
     qosekf.speed(1)
 
 qosekf_where()
@@ -86,6 +112,14 @@ def dkanrjsk():
 
     #거북이가 밥먹었을때
     if qkffhfksxm.distance(qosekf) < hit:
+#게코 이미지 커지는 부분
+        global rpzh
+
+        rpzh2 = rpzh.resize((gekko_h + cnfkr,gekko_w + cnfkr))
+        rpzh2.save("gekkobot_bigger.gif")
+        screen.addshape("gekkobot_bigger.gif")
+        qkffhfksxm.shape("gekkobot_bigger.gif")
+
         tn += 1
         hit += 10
         cnfkr += 7
@@ -100,8 +134,10 @@ def dkanrjsk():
 
 screen.ontimer(dkanrjsk, 444)
 
-
+screen.onkeypress(dnl,'w')
+screen.onkeypress(dkfo,'s')
+screen.onkeypress(dhls,'a')
+screen.onkeypress(dhfms,'d')
+screen.listen()
 
 turtle.done()
-
-
